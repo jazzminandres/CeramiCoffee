@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CeramiCoffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: rgba(126, 58, 16);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        #intro img {
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        #enter-btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+            margin-left: 15px;
+        }
+        #enter-btn:hover {
+            transform: scale(1.05);
+            color:rgb(88, 60, 18)
+        }
+        #main-page {
+            display: none;
+            min-height: 100vh;
+            background-image: url("image/final.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .btn-cashier {
+            position: absolute;
+            margin-top: 460px;
+            margin-left: 350px;
+            margin-right: -83px;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f5e1c8, #e0b98c);
+            color: #5a2d0c;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            transition: 0.3s ease;
+        }
+        .btn-admin {
+            position: absolute;
+            margin-top: 460px;
+            margin-left: 730px;
+            padding: 16px 36px;
+            margin-right: -83px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b1f0f, #6b3f25);
+            color: #fff;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            transition: 0.3s ease;
+        }
+
+        .btn-cashier:hover,
+        .btn-admin:hover {
+            transform: translateY(-6px) scale(1.03);
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, #5b422b, #f7d989);
+            border-radius: 35px;
+            padding: 45px 40px;
+            width: 360px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .login-avatar {
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-avatar i {
+            font-size: 48px;
+            color: white;
+        }
+
+        .login-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 0;
+            color: white;
+            padding: 12px 5px;
+        }
+
+        .login-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .login-input:focus {
+            box-shadow: none;
+            border-bottom: 1px solid white;
+            background: transparent;
+        }
+
+        .login-options {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .login-submit {
+            margin-top: 25px;
+            border-radius: 30px;
+            padding: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #050505, #5f422a);
+            border: none;
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .login-submit:hover {
+            transform: scale(1.04);
+            color: #f7d989;
+        }
+
+        .modal-content {
+            background: transparent;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="intro">
+        <img src="logo.gif">
+        <button id="enter-btn" class="btn btn-light">
+           Begin Your Brew Journey
+        </button>
+    </div>
+
+    <div id="main-page">
+        <button class="btn-cashier" data-bs-toggle="modal" data-bs-target="#cashierModal">
+            LOGIN CASHIER
+        </button>
+        <button class="btn-admin" data-bs-toggle="modal" data-bs-target="#adminModal">
+            LOGIN ADMIN
+        </button>
+    </div>
+    <!-- CASHIER MODAL -->
+    <div class="modal fade" id="cashierModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="login-card mx-auto">
+                    <div class="login-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <input type="text" class="form-control login-input mb-4" placeholder="Username" id="cusername">
+                    <input type="password" class="form-control login-input mb-3" placeholder="Password" id="cpassword">
+
+                    <div class="d-flex justify-content-between login-options mb-3">
+                        <div>
+                        </div>
+                        <div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn login-submit w-100" onclick="checkCashierLogin()">
+                        LOGIN
+                    </button>
+                    <div id="loginError" class="text-danger mt-2 text-center" style="display: none;">
+                        Invalid username or password!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div class="modal fade" id="adminModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="login-card mx-auto">
+                    <div class="login-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <input type="text" class="form-control login-input mb-4" placeholder="Username" id="ausername">
+                    <input type="password" class="form-control login-input mb-3" placeholder="Password" id="apassword">
+
+                    <div class="d-flex justify-content-between login-options mb-3">
+                        <div>
+                        </div>
+                        <div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn login-submit w-100" onclick="checkAdminLogin()">
+                        LOGIN
+                    </button>
+                    <div id="loginAdminError" class="text-danger mt-2 text-center" style="display: none;">
+                        Invalid username or password!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkCashierLogin() {
+            const cusername = document.getElementById('cusername').value;
+            const cpassword = document.getElementById('cpassword').value;
+            const ausername = document.getElementById('ausername').value;
+            const apassword = document.getElementById('apassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            if (cusername === "Cashier" && cpassword === "12345") {
+                window.location.href = 'index.php';
+            } else {
+                errorDiv.style.display = 'block';
+                document.getElementById('password').value = '';
+            }
+        }
+
+        function checkAdminLogin() {
+            const ausername = document.getElementById('ausername').value;
+            const apassword = document.getElementById('apassword').value;
+            const errorDiv = document.getElementById('loginAdminError');
+            
+            if (ausername === "Admin" && apassword === "12345") {
+                window.location.href = 'admin_dashboard.php';
+            } else {
+                errorDiv.style.display = 'block';
+                document.getElementById('password').value = '';
+            }
+        }
+
+        document.getElementById('enter-btn').addEventListener('click', function () {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('main-page').style.display = 'block';
+            document.body.style.overflow = 'auto';
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
